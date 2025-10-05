@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f5f6fa;
+    }
+
+    /* Header */
+    header {
+      background-color: #2e2be9;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 24px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background-color: rgba(255,255,255,0.2);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-box h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    /* Section titles */
+    section {
+      margin: 30px auto;
+      max-width: 900px;
+    }
+
+    section h2 {
+      margin-bottom: 10px;
+    }
+
+    /* Employee cards grid */
+    .employee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .employee-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      border-top: 4px solid #2f3b8c;
+      position: relative;
+    }
+
+    .employee-card h3 {
+      margin: 0 0 5px;
+      font-weight: bold;
+    }
+
+    .employee-card p {
+      margin: 0 0 5px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .employee-card span {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .HR { background-color: #6c5ce7; }
+    .ENGINEERING { background-color: #6c5ce7; }
+    .MARKETING { background-color: #6c5ce7; }
+
+    .status {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 12px;
+      color: white;
+    }
+
+    .ACTIVE { background-color: #2ecc71; }
+    .INACTIVE { background-color: #e74c3c; }
+
+    .contact-info {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .contact-info div {
+      margin: 2px 0;
+    }
+
+    .employee-card button {
+      background-color: #0984e3;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      margin-right: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .employee-card button:hover {
+      background-color: #74b9ff;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📋 Employee Directory</h1>
+  <div class="stats">
+    <div class="stat-box">
+      <h2 id="total-employees">0</h2>
+      TOTAL EMPLOYEES
+    </div>
+    <div class="stat-box">
+      <h2 id="active-employees">0</h2>
+      ACTIVE
+    </div>
+    <div class="stat-box">
+      <h2 id="hr-employees">0</h2>
+      HR STAFF
+    </div>
+  </div>
+</header>
+
+<main id="directory"></main>
+
+<script>
+  // Employee data
+  const employees = [
+    { name: "Smith", role: "HR Manager", department: "HR", email: "smith@company.com", phone: "+1 (555) 123-4567", status: "ACTIVE" },
+    { name: " Wilson", role: "HR Specialist", department: "HR", email: "wilson@company.com", phone: "+1 (555) 123-4570", status: "ACTIVE" },
+    { name: "Brown", role: "HR Coordinator", department: "HR", email: "brown@company.com", phone: "+1 (555) 123-4573", status: "ACTIVE" },
+    { name: " Anna", role: "Recruiter", department: "HR", email: "anna@company.com", phone: "+1 (555) 123-4577", status: "ACTIVE" },
+    { name: "John ", role: "Senior Developer", department: "ENGINEERING", email: "John@company.com", phone: "+1 (555) 123-4568", status: "ACTIVE" },
+    { name: "Adam", role: "DevOps Engineer", department: "ENGINEERING", email: "adam@company.com", phone: "+1 (555) 123-4576", status: "ACTIVE" },
+    { name: "Mike ", role: "Marketing Director", department: "MARKETING", email: "mike@company.com", phone: "+1 (555) 123-4569", status: "INACTIVE" }
+  ];
+
+  // Count stats
+  const totalEmployees = employees.length;
+  const activeEmployees = employees.filter(emp => emp.status === "ACTIVE").length;
+  const hrEmployees = employees.filter(emp => emp.department === "HR").length;
+
+  document.getElementById("total-employees").textContent = totalEmployees;
+  document.getElementById("active-employees").textContent = activeEmployees;
+  document.getElementById("hr-employees").textContent = hrEmployees;
+
+  // Render employees
+  const directory = document.getElementById("directory");
+  const departments = [...new Set(employees.map(emp => emp.department))];
+
+  departments.forEach(dept => {
+    const section = document.createElement("section");
+    const title = document.createElement("h2");
+    title.textContent = dept.charAt(0) + dept.slice(1).toLowerCase() + " Department";
+    section.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.className = "employee-grid";
+
+    employees.filter(emp => emp.department === dept).forEach(emp => {
+      const card = document.createElement("div");
+      card.className = "employee-card";
+
+      const status = document.createElement("div");
+      status.className = `status ${emp.status}`;
+      status.textContent = emp.status;
+      card.appendChild(status);
+
+      const name = document.createElement("h3");
+      name.textContent = emp.name;
+      card.appendChild(name);
+
+      const role = document.createElement("p");
+      role.textContent = emp.role;
+      card.appendChild(role);
+
+      const deptTag = document.createElement("span");
+      deptTag.className = emp.department;
+      deptTag.textContent = emp.department;
+      card.appendChild(deptTag);
+
+      const contact = document.createElement("div");
+      contact.className = "contact-info";
+      contact.innerHTML = `<div>📧 ${emp.email}</div><div>📞 ${emp.phone}</div>`;
+      card.appendChild(contact);
+
+      const viewBtn = document.createElement("button");
+      viewBtn.textContent = "VIEW PROFILE";
+      const contactBtn = document.createElement("button");
+      contactBtn.textContent = "CONTACT";
+
+      card.appendChild(viewBtn);
+      card.appendChild(contactBtn);
+
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    directory.appendChild(section);
+  });
+</script>
+
+</body>
+</html>
